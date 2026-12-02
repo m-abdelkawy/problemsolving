@@ -45,19 +45,21 @@ public class CoinChange {
     }
 
     private int dbChange(int[] coins, int amount) {
-        int[] minNumCoins = new int[amount + 1];
-        minNumCoins[0] = 0;
-        for (int m = 1; m <= amount; m++) {
-            minNumCoins[m] = Integer.MAX_VALUE;
-            for (int j = 0; j < coins.length; j++) {
-                if (m >= coins[j]) {
-                    if(minNumCoins[m - coins[j]] == Integer.MAX_VALUE)
+        int[] dp = new int[amount + 1];
+        dp[0] = 0;
+        // fill the dp array (memoization)
+        for(int i = 1; i < amount + 1; i++){
+            dp[i] = Integer.MAX_VALUE;
+            for(int j = 0; j < coins.length; j++){
+                if(i >= coins[j]){
+                    if(dp[i - coins[j]] == Integer.MAX_VALUE)
                         continue;
-                    minNumCoins[m] = Math.min(minNumCoins[m], minNumCoins[m - coins[j]] + 1);
+                    dp[i] = Math.min(dp[i], dp[i - coins[j]] + 1);
                 }
             }
         }
-        return minNumCoins[amount] == Integer.MAX_VALUE? -1: minNumCoins[amount];
+
+        return dp[amount] == Integer.MAX_VALUE ? -1 : dp[amount];
     }
 
     public static void main(String[] args) {
