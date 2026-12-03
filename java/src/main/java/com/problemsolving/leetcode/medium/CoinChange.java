@@ -47,7 +47,7 @@ public class CoinChange {
     private int dbChange(int[] coins, int amount) {
         int[] dp = new int[amount + 1];
         dp[0] = 0;
-        // fill the dp array (memoization)
+        // fill the dp array bottom up (tabulation)
         for(int i = 1; i < amount + 1; i++){
             dp[i] = Integer.MAX_VALUE;
             for(int j = 0; j < coins.length; j++){
