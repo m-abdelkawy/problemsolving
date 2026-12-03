@@ -17,7 +17,7 @@ public class CoinChange {
         // return coinChangeIterative(coins, amount);
 
         // 02. dynamic programming approach
-        return dbChange(coins, amount);
+        return dpChange(coins, amount);
     }
 
     /**
@@ -44,7 +44,7 @@ public class CoinChange {
         return count;
     }
 
-    private int dbChange(int[] coins, int amount) {
+    private int dpChange(int[] coins, int amount) {
         int[] dp = new int[amount + 1];
         dp[0] = 0;
         // fill the dp array bottom up (tabulation)
